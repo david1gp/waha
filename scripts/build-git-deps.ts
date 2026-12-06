@@ -67,6 +67,16 @@ const gitDepBuilds: GitDepBuild[] = [
       npm(["run", "build:prd"], work);
     },
   },
+  {
+    name: "@devlikeapro/chatwoot-sdk",
+    dir: join(repoRoot, "node_modules", "@devlikeapro", "chatwoot-sdk"),
+    marker: join("dist", "index.js"),
+    outputs: "dist",
+    build: (work) => {
+      npm(["ci", "--ignore-scripts", "--legacy-peer-deps"], work);
+      npm(["run", "build"], work);
+    },
+  },
 ];
 
 function npm(args: string[], cwd: string): void {
