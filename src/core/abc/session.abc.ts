@@ -51,7 +51,7 @@ import axios from 'axios';
 import axiosRetry from 'axios-retry';
 import * as fs from 'fs';
 import * as lodash from 'lodash';
-import * as NodeCache from 'node-cache';
+import NodeCache from 'node-cache';
 import { Logger } from 'pino';
 import {
   catchError,

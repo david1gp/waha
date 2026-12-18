@@ -181,8 +181,9 @@ export default (config: BaileysInMemoryStoreConfig) => {
               const { user } = esm.b.jidDecode(contactId)!;
               return [
                 contactId,
-                esm.b
-                  .md5(Buffer.from(user + 'WA_ADD_NOTIF', 'utf8'))
+                Buffer.from(
+                  esm.b.md5(Buffer.from(user + 'WA_ADD_NOTIF', 'utf8')),
+                )
                   .toString('base64')
                   .slice(0, 3),
               ];

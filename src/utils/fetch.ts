@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { Agent as HttpsAgent } from 'https';
 // @ts-ignore
-import * as UserAgent from 'user-agents';
+import UserAgent from 'user-agents';
 
 const InsecureHttpsAgent = new HttpsAgent({
   rejectUnauthorized: false,

@@ -3,7 +3,7 @@ import { PluginHook } from '@waha/core/abc/session.plugin.hooks';
 import { SessionPlugin } from '@waha/core/abc/session.plugin';
 import { WAHAEvents } from '@waha/structures/enums.dto';
 import { MessageSource } from '@waha/structures/responses.dto';
-import * as NodeCache from 'node-cache';
+import NodeCache from 'node-cache';
 import { Observable } from 'rxjs';
 
 /**
