@@ -7,7 +7,7 @@ import {
   IsString,
   ValidateNested,
 } from 'class-validator';
-import * as ms from 'ms';
+import ms from 'ms';
 
 export const DEFAULT_MEMORY_TTL: ms.StringValue = '24h';
 export const DEFAULT_PERSISTENT_TTL: ms.StringValue = '31d';

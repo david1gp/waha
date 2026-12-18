@@ -1,0 +1,9 @@
+{
+  // Config for the tools that run on the legacy JS compiler API
+  // (typescript6 alias: Nest CLI build, ts-jest). TypeScript 6 does not know
+  // `es2026` yet; es2026 adds no syntax this code uses, so the emit is the same.
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "target": "es2025"
+  }
+}

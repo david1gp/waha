@@ -1,0 +1,9 @@
+{
+  // ts-jest config (typescript6 alias, see tsconfig.ts6.json). Transpile-only:
+  // type checking is done by `bun run typecheck` with TypeScript 7.
+  "extends": "./tsconfig.ts6.json",
+  "compilerOptions": {
+    "isolatedModules": true,
+    "ignoreDeprecations": "6.0"
+  }
+}

@@ -236,7 +236,7 @@ import { SingleDelayedJobRunner } from '@waha/utils/SingleDelayedJobRunner';
 import { SinglePeriodicJobRunner } from '@waha/utils/SinglePeriodicJobRunner';
 import { StatusTracker } from '@waha/utils/StatusTracker';
 import * as lodash from 'lodash';
-import * as NodeCache from 'node-cache';
+import NodeCache from 'node-cache';
 import {
   filter,
   concatMap,
@@ -3165,11 +3165,11 @@ export class WhatsappSessionNoWebCore extends WhatsappSession {
     //
     // Message Ack
     //
-    const messageUpdates$: Observable<WAMessageUpdate> = fromEvent(
-      this.sock.ev,
-      'messages.update',
+    const messageUpdates$: Observable<WAMessageUpdate> = (
+      fromEvent(this.sock.ev, 'messages.update') as Observable<
+        WAMessageUpdate[]
+      >
     ).pipe(
-      // @ts-ignore
       mergeAll(),
       filter((update) => this.jids.include(update.key.remoteJid)),
       share(),
@@ -3180,8 +3180,11 @@ export class WhatsappSessionNoWebCore extends WhatsappSession {
       map(this.convertMessageUpdateToMessageAck.bind(this)),
     );
     const messageReceiptUpdate$: Observable<MessageUserReceiptUpdate> =
-      fromEvent(this.sock.ev, 'message-receipt.update').pipe(
-        // @ts-ignore
+      (
+        fromEvent(this.sock.ev, 'message-receipt.update') as Observable<
+          MessageUserReceiptUpdate[]
+        >
+      ).pipe(
         mergeAll(),
         filter((update) => this.jids.include(update.key.remoteJid)),
         share(),
@@ -3206,19 +3209,17 @@ export class WhatsappSessionNoWebCore extends WhatsappSession {
       .get(WAHAEvents.STATE_CHANGE)
       .switch(fromEvent(this.sock.ev, 'connection.update').pipe(share()));
 
-    const groupsUpsert$: Observable<GroupMetadata> = fromEvent(
-      this.sock.ev,
-      'groups.upsert',
+    const groupsUpsert$: Observable<GroupMetadata> = (
+      fromEvent(this.sock.ev, 'groups.upsert') as Observable<GroupMetadata[]>
     ).pipe(
-      // @ts-ignore
       mergeAll(),
       share(),
     );
-    const groupsUpdate$: Observable<Partial<GroupMetadata>> = fromEvent(
-      this.sock.ev,
-      'groups.update',
+    const groupsUpdate$: Observable<Partial<GroupMetadata>> = (
+      fromEvent(this.sock.ev, 'groups.update') as Observable<
+        Partial<GroupMetadata>[]
+      >
     ).pipe(
-      // @ts-ignore
       mergeAll(),
       share(),
     );

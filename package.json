@@ -8,21 +8,22 @@
   "scripts": {
     "postinstall": "bun scripts/build-git-deps.ts",
     "prebuild": "rimraf dist",
-    "build": "nest build",
+    "build": "node --require ./scripts/use-typescript6.cjs node_modules/@nestjs/cli/bin/nest.js build",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
-    "start": "nest start",
-    "start:dev": "nest start --watch",
-    "start:debug": "nest start --debug --watch",
+    "start": "node --require ./scripts/use-typescript6.cjs node_modules/@nestjs/cli/bin/nest.js start",
+    "start:dev": "node --require ./scripts/use-typescript6.cjs node_modules/@nestjs/cli/bin/nest.js start --watch",
+    "start:debug": "node --require ./scripts/use-typescript6.cjs node_modules/@nestjs/cli/bin/nest.js start --debug --watch",
     "start:prod": "node dist/main",
     "start:prod-exit": "node dist/main",
+    "typecheck": "tsc --noEmit --incremental false -p tsconfig.json",
     "lint": "oxlint --deny-warnings",
     "lint-fix": "oxlint --fix --deny-warnings",
     "test": "bun run test:unit",
-    "test:watch": "jest --selectProjects unit --watch",
-    "test:cov": "jest --selectProjects unit --coverage",
-    "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --selectProjects unit --runInBand",
-    "test:unit": "jest --selectProjects unit",
-    "test:e2e": "jest --selectProjects e2e",
+    "test:watch": "NODE_OPTIONS=\"--require ./scripts/use-typescript6.cjs\" jest --selectProjects unit --watch",
+    "test:cov": "NODE_OPTIONS=\"--require ./scripts/use-typescript6.cjs\" jest --selectProjects unit --coverage",
+    "test:debug": "TS_NODE_PROJECT=tsconfig.ts6.json node --inspect-brk -r ./scripts/use-typescript6.cjs -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --selectProjects unit --runInBand",
+    "test:unit": "NODE_OPTIONS=\"--require ./scripts/use-typescript6.cjs\" jest --selectProjects unit",
+    "test:e2e": "NODE_OPTIONS=\"--require ./scripts/use-typescript6.cjs\" jest --selectProjects e2e",
     "test:e8e": "bun run test:e2e",
     "test:all": "bun run test:unit && bun run test:e8e",
     "gows:proto:fetch": "node scripts/gows-proto.js fetch",
@@ -160,7 +161,8 @@
     "ts-loader": "^6.2.1",
     "ts-node": "^10.9.2",
     "tsconfig-paths": "^4.1.0",
-    "typescript": "5.9.2"
+    "typescript": "^7.1.2",
+    "typescript6": "npm:@typescript/typescript6@^6.0.2"
   },
   "jest": {
     "projects": [
@@ -180,7 +182,12 @@
           "/__tests__/e2e/"
         ],
         "transform": {
-          "^.+\\.(t|j)s$": "ts-jest"
+          "^.+\\.(t|j)s$": [
+            "ts-jest",
+            {
+              "tsconfig": "<rootDir>/../tsconfig.jest.json"
+            }
+          ]
         },
         "coverageDirectory": "../coverage",
         "testEnvironment": "node"
@@ -198,7 +205,12 @@
         },
         "testRegex": "__tests__/e2e/.*\\.test\\.ts$",
         "transform": {
-          "^.+\\.(t|j)s$": "ts-jest"
+          "^.+\\.(t|j)s$": [
+            "ts-jest",
+            {
+              "tsconfig": "<rootDir>/../tsconfig.jest.json"
+            }
+          ]
         },
         "coverageDirectory": "../coverage",
         "testEnvironment": "node"
@@ -206,7 +218,6 @@
     ]
   },
   "overrides": {
-    "typescript": "5.9.2",
     "bufferutil": "^4.0.8",
     "ws": "^8.18.0",
     "puppeteer": "^25.10.0",

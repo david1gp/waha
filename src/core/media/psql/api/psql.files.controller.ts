@@ -11,7 +11,7 @@ import { MediaPsqlStorage } from '@waha/core/media/psql/MediaPsqlStorage';
 import { MediaPsqlStorageFactory } from '@waha/core/media/psql/MediaPsqlStorageFactory';
 import { PsqlCode } from '@waha/core/storage/psql/PsqlCode';
 import { PinoLogger } from 'nestjs-pino';
-import * as NodeCache from 'node-cache';
+import NodeCache from 'node-cache';
 
 @ApiSecurity('api_key')
 @Controller('api/files')

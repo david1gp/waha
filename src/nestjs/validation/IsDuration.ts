@@ -1,5 +1,5 @@
 import { registerDecorator, ValidationOptions } from 'class-validator';
-import * as ms from 'ms';
+import ms from 'ms';
 
 /**
  * Parse a human duration ('30m', '24h', '7d') into milliseconds.

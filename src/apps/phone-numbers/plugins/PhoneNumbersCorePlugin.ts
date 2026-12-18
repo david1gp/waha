@@ -18,8 +18,8 @@ import { SessionPlugin } from '@waha/core/abc/session.plugin';
 import { PluginHook } from '@waha/core/abc/session.plugin.hooks';
 import { parseDurationMs } from '@waha/nestjs/validation/IsDuration';
 import { WANumberExistResult } from '@waha/structures/chatting.dto';
-import * as ms from 'ms';
-import * as NodeCache from 'node-cache';
+import ms from 'ms';
+import NodeCache from 'node-cache';
 import { Logger } from 'pino';
 
 // Engine methods that call these hooks from inside the resolution tiers

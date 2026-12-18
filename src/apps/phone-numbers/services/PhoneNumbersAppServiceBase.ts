@@ -18,7 +18,7 @@ import { PluginOptions } from '@waha/core/abc/session.plugin';
 import { parseDurationMs } from '@waha/nestjs/validation/IsDuration';
 import { WAHAEngine } from '@waha/structures/enums.dto';
 import { Knex } from 'knex';
-import * as ms from 'ms';
+import ms from 'ms';
 
 // Engines with a local contact/LID store get their own tier; the rest run the
 // core pipeline (cache + static rule + WhatsApp lookup).
