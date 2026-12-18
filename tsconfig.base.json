@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "module": "commonjs",
+    "moduleResolution": "bundler",
+    "declaration": true,
+    "removeComments": true,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "allowSyntheticDefaultImports": true,
+    "sourceMap": true,
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "paths": {
+      "@waha/*": ["./src/*"],
+      "@wppconnect/wa-js/dist/*": ["./node_modules/@wppconnect/wa-js/dist/*"]
+    },
+    "useDefineForClassFields": false,
+    "strict": false,
+    "types": ["node", "jest"],
+    "incremental": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true
+  },
+  "include": ["src"],
+  "exclude": ["node_modules", "dist", "src/dashboard"],
+  "watchOptions": {
+    "excludeDirectories": ["**/node_modules", "src/dashboard"]
+  }
+}
