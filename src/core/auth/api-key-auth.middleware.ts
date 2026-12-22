@@ -4,7 +4,7 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { IApiKeyAuth, NoAuth } from '@waha/core/auth/auth';
-import * as passport from 'passport';
+import passport from 'passport';
 
 @Injectable()
 export class ApiKeyAuthMiddleware implements NestMiddleware {
