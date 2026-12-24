@@ -15,7 +15,7 @@
     "start:debug": "node --require ./scripts/use-typescript6.cjs node_modules/@nestjs/cli/bin/nest.js start --debug --watch",
     "start:prod": "node dist/main",
     "start:prod-exit": "node dist/main",
-    "typecheck": "tsc --noEmit --incremental false -p tsconfig.json",
+    "typecheck": "bun check --no-script --incremental false -p tsconfig.json",
     "lint": "oxlint --deny-warnings",
     "lint-fix": "oxlint --fix --deny-warnings",
     "test": "bun run test:unit",
